@@ -2,7 +2,20 @@
 
 **Ghurza** connects Palestinian *tatreez* (embroidery) artisans directly with customers. A customer can buy a ready-made piece, or start from an idea, explore a design with AI help, pick an artisan and follow the piece until it is delivered.
 
+**Back end:** ASP.NET Core [.NET 9] · Clean Architecture · EF Core · SQL Server · JWT · Docker
+**Front end:** React · TypeScript · Arabic RTL interface ([front-end repo](LINK))
 
+## Screenshots
+
+| Home | Shop |
+| --- | --- |
+| ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
+
+| Order tracking | Admin dashboard |
+| --- | --- |
+| ![Orders](docs/screenshots/orders.jpg) | ![Admin](docs/screenshots/admin.jpg) |
+
+---
 
 ## Features
 
@@ -10,19 +23,38 @@
 - Browse the shop: ready-to-buy and customizable pieces, filtered by category
 - Request a custom piece: describe an idea or upload a reference image
 - AI-assisted design suggestions inspired by traditional Palestinian patterns
-- Choose an artisan, place orders and track their status
+- Choose an artisan, add customization notes, place orders and track their status
+- Cancel an order while it is still pending
 - Review products after delivery
 
 **Artisans (Craftsmen)**
 - Public profile with their story and their work
 - Publish products (reviewed by an admin before going live)
-- Receive and manage regular and custom orders from their own dashboard
+- Accept or reject orders with a reason, then mark them as shipped and delivered
+- Manage regular and custom orders from their own dashboard
 - Get notified about new orders and admin decisions
 
 **Admins**
 - Approve or reject new artisans and new products
 - Manage users, categories, orders and testimonials
 - Edit site content (home page sections, texts) without touching code
+
+### Order lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Accepted: artisan accepts
+    Pending --> Rejected: artisan rejects (with reason)
+    Pending --> Cancelled: buyer cancels
+    Accepted --> Shipped
+    Shipped --> Delivered
+    Delivered --> [*]
+```
+
+### AI design suggestions
+
+The AI feature uses the Anthropic Claude API behind an interface in the Application layer. A configurable **mock mode** returns sample suggestions, so the app runs locally without an API key and without spending API credits.
 
 ---
 
@@ -63,18 +95,20 @@ JWT authentication with three roles. Every endpoint group is protected by role:
 
 ---
 
-## Tech stack
+## Running with Docker
 
-**Back end:** ASP.NET Core Web API · C# · Entity Framework Core · SQL Server · JWT · Clean Architecture
-**Front end:** React · TypeScript · Arabic RTL interface
+```bash
+git clone https://github.com/MustafaSalah2001/HeritageAI.git
+cd HeritageAI
+cp .env.example .env    # fill in your values
+docker compose up --build
+```
 
-![Products section](docs/screenshots/products.jpg)
-
----
+Then open `http://localhost:[PORT]/swagger`.
 
 ## Running locally
 
-**Requirements:** .NET 8 SDK, SQL Server (or LocalDB)
+**Requirements:** [.NET 9] SDK, SQL Server (or LocalDB)
 
 1. Clone the repository
    ```bash
@@ -100,7 +134,15 @@ JWT authentication with three roles. Every endpoint group is protected by role:
 
 ---
 
+## Roadmap
+
+- [ ] Unit tests with xUnit and Moq
+- [ ] CI pipeline with GitHub Actions
+- [ ] Deploy to Azure
+
+---
+
 ## Author
 
-**Mustafa Salah** – .NET Backend Developer
+**Mustafa Salah** – .NET Backend Developer, Gaza, Palestine
 [LinkedIn](https://www.linkedin.com/in/mustafa-salah-097313294/) · mustafasalah.net@gmail.com
