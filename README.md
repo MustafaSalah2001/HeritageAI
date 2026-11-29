@@ -10,9 +10,10 @@
 | Home | Shop |
 | --- | --- |
 | ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
-| Homecraftsman |
-| --- |
-| ![Orders](docs/screenshots/orders.jpg) 
+| craftsman | Shop |
+| --- | --- |
+| ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
+
 
 ---
 
