@@ -11,9 +11,9 @@
 | --- | --- |
 | ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
 
-| Order tracking | Admin dashboard |
+| craftsman  | 
 | --- | --- |
-| ![Orders](docs/screenshots/orders.jpg) | ![Admin](docs/screenshots/admin.jpg) |
+| ![Orders](docs/screenshots/orders.jpg) 
 
 ---
 
