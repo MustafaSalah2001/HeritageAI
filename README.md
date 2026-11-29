@@ -11,7 +11,7 @@
 | --- | --- |
 | ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
 | craftsman |
-| ![Home](docs/screenshots/orders.jpg) |
+| ![Home](docs/screenshots/orders.jpg) 
 
 
 ---
