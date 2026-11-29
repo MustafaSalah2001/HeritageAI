@@ -11,7 +11,7 @@
 | --- | --- |
 | ![Home](docs/screenshots/home.jpg) | ![Products](docs/screenshots/products.jpg) |
 | Homecraftsman |
-| --- | --- |
+| --- |
 | ![Orders](docs/screenshots/orders.jpg) 
 
 ---
